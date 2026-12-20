@@ -205,21 +205,4 @@ const NetworkMap = ({ active, activeLine, onActivate, onOpen, onHub, rotateX, ro
   );
 };
 
-/* A smaller, label-free version for phones. */
-export const MiniNetwork = () => (
-  <svg viewBox="100 56 990 228" className="block h-auto w-full" aria-hidden>
-    {ORDER.map((id) => (
-      <path key={id} d={tracks[id]} fill="none" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" style={{ stroke: lineById(id).color }} />
-    ))}
-    {stops.map((s) => (
-      <circle key={s.id} cx={s.x} cy={s.y} r={10} fill="var(--board)" strokeWidth={6} style={{ stroke: lineById(s.line).color }} />
-    ))}
-    <circle cx={hub.x} cy={hub.y} r={19} fill="var(--board)" stroke="var(--fg)" strokeWidth={7} />
-    <circle cx={hub.x} cy={hub.y} r={6} fill="var(--fg)" />
-    <text x={hub.x + 44} y={hub.y + 14} className="serif" style={{ fill: "var(--fg)", fontSize: 40, fontWeight: 560 }}>
-      {hub.label}
-    </text>
-  </svg>
-);
-
 export default NetworkMap;

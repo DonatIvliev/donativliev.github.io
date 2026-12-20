@@ -1,7 +1,8 @@
 import { useRef, useState, type PointerEvent } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { hub, lineById, lines, site, stops, type LineId, type Stop } from "@/data/site";
-import NetworkMap, { HUB_ID, MiniNetwork } from "./NetworkMap";
+import NetworkMap, { HUB_ID } from "./NetworkMap";
+import MobileMap from "./MobileMap";
 import { LineKey } from "./parts";
 
 type Props = {
@@ -56,17 +57,19 @@ const Hero = ({ onOpen, onHub, onLine }: Props) => {
         <motion.div style={{ y: headY }}>
           <h1>
             <span className="sr-only">{site.name}. </span>
-            <span className="t-headline block max-w-[24ch] text-[clamp(2.7rem,min(5.4vw,9.4vh),5rem)] text-fg">{site.statement}</span>
+            <span className="t-headline block max-w-[24ch] text-[clamp(2.6rem,12vw,3.4rem)] text-fg lg:text-[clamp(2.7rem,min(5.4vw,9.4vh),5rem)]">{site.statement}</span>
           </h1>
           <div className="mt-8 grid gap-7 lg:grid-cols-12 lg:items-end lg:gap-12">
             <p className="max-w-[60ch] text-[1.0625rem] leading-[1.6] text-fg/80 lg:col-span-6">{site.intro}</p>
             <div className="flex flex-col items-start gap-4 lg:col-span-6 lg:items-end">
               <div className="flex flex-wrap gap-3">
                 <a href={site.resume} target="_blank" rel="noopener" className="btn btn-primary">
-                  Read my resume
+                  <span className="sm:hidden">Resume</span>
+                  <span className="hidden sm:inline">Read my resume</span>
                 </a>
                 <a href={site.linkedin} target="_blank" rel="noopener" className="btn btn-secondary">
-                  Connect on LinkedIn
+                  <span className="sm:hidden">LinkedIn</span>
+                  <span className="hidden sm:inline">Connect on LinkedIn</span>
                 </a>
               </div>
               <p className="flex items-start gap-2.5 t-small text-fg-2">
@@ -134,21 +137,9 @@ const Hero = ({ onOpen, onHub, onLine }: Props) => {
           </NetworkMap>
         </div>
 
-        {/* Phones and tablets: a compact version of the map and its key */}
-        <div className="mt-12 lg:hidden">
-          <div className="rounded-[3px] border border-rule bg-board px-4 py-5">
-            <MiniNetwork />
-          </div>
-          <ul className="mt-6 divide-y divide-rule border-y border-rule">
-            {lines.map((l) => (
-              <li key={l.id}>
-                <button type="button" onClick={() => onLine(l.id)} className="flex w-full items-center gap-3 py-3 text-left font-[560] text-fg">
-                  <LineKey line={l.id} />
-                  {l.name}
-                </button>
-              </li>
-            ))}
-          </ul>
+        {/* Phones and tablets: the same lines, forked into columns, with swipeable stops */}
+        <div className="mt-10 lg:hidden">
+          <MobileMap onOpen={onOpen} onHub={onHub} />
         </div>
       </div>
     </section>

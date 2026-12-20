@@ -12,7 +12,7 @@ const LineBlock = ({ line, flash }: { line: Line; flash: string | null }) => {
   const list = stopsOf(line.id);
 
   return (
-    <div id={`line-${line.id}`} className="scroll-mt-[calc(var(--nav-h)+28px)] pt-20 first:pt-16">
+    <div id={`line-${line.id}`} className="scroll-mt-[calc(var(--nav-h)+28px)] pt-14 first:pt-10 lg:pt-20 lg:first:pt-16">
       <div className="grid gap-4 border-t border-fg pt-6 lg:grid-cols-12 lg:gap-12">
         <div className="flex items-center gap-4 lg:col-span-4">
           <span aria-hidden className="h-[6px] w-10 shrink-0 rounded-full" style={{ background: line.color }} />
@@ -39,17 +39,17 @@ const LineBlock = ({ line, flash }: { line: Line; flash: string | null }) => {
           <li
             key={s.id}
             id={`stop-${s.id}`}
-            className={`relative grid scroll-mt-[calc(var(--nav-h)+28px)] gap-x-12 gap-y-4 py-8 pl-11 transition-colors duration-700 lg:grid-cols-12 lg:pl-0 ${
+            className={`relative grid scroll-mt-[calc(var(--nav-h)+28px)] gap-x-12 gap-y-3 py-6 pl-11 lg:gap-y-4 lg:py-8 transition-colors duration-700 lg:grid-cols-12 lg:pl-0 ${
               flash === s.id ? "bg-bg-2" : "bg-transparent"
             }`}
           >
             <span
               aria-hidden
-              className="absolute left-0 top-[2.36rem] h-[17px] w-[17px] rounded-full border-[4px] bg-bg"
+              className="absolute left-0 top-[1.75rem] h-[17px] w-[17px] rounded-full border-[4px] bg-bg lg:top-[2.36rem]"
               style={{ borderColor: line.color }}
             />
             <div className="lg:col-span-4 lg:pl-11">
-              <h4 className="t-h3 text-[1.55rem] text-fg">{s.title}</h4>
+              <h4 className="t-h3 text-[1.35rem] text-fg lg:text-[1.55rem]">{s.title}</h4>
               {s.meta && <p className="mt-1.5 t-label">{s.meta}</p>}
             </div>
             <div className={s.photo ? "lg:col-span-5" : "lg:col-span-8"}>

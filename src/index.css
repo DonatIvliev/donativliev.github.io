@@ -308,7 +308,7 @@
   }
 
   .section {
-    padding-block: 104px;
+    padding-block: 80px;
   }
   @media (min-width: 1024px) {
     .section { padding-block: 136px; }

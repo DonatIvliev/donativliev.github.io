@@ -29,6 +29,7 @@ export type LineId = "rbc" | "uni" | "lead";
 export type Line = {
   id: LineId;
   name: string;
+  short: string;
   color: string;
   title?: string;
   dates?: string;
@@ -38,6 +39,7 @@ export const lines: Line[] = [
   {
     id: "rbc",
     name: "RBC",
+    short: "RBC",
     color: "var(--line-rbc)",
     title: "Project Delivery Specialist Intern, Customer Engagement and Data",
     dates: "September to December 2026",
@@ -45,6 +47,7 @@ export const lines: Line[] = [
   {
     id: "uni",
     name: "University of Toronto",
+    short: "U of T",
     color: "var(--line-uni)",
     title: "Bachelor of Business Administration, Management and Information Technology",
     dates: "2024 to 2028",
@@ -52,6 +55,7 @@ export const lines: Line[] = [
   {
     id: "lead",
     name: "Leadership and professional development",
+    short: "Leadership",
     color: "var(--line-lead)",
   },
 ];
@@ -243,16 +247,16 @@ const DIAG = Math.hypot(90, 90);
 export const trackLength = (line: LineId) => (line === "uni" ? 370 : DIAG + 470);
 export const distanceTo = (s: Stop) => (s.line === "uni" ? hub.x - s.x : DIAG + (s.x - 590));
 
-/* ---------- About ---------- */
+/* ---------- About: a short summary. The resume has the detail. ---------- */
 
 export const about = {
-  lead: "I started in Computer Science, switched to Management and Information Technology in 2024, and kept building.",
-  body:
-    "This fall I was a Project Delivery Specialist Intern at RBC. Before that, I spent a year and a half bringing new technology into labs and courses at The BRIDGE. I'm based in Toronto.",
-  facts: [
-    { term: "Education", detail: "Bachelor of Business Administration, Management and Information Technology. University of Toronto Scarborough, expected August 2028." },
-    { term: "Coursework", detail: "Software Design, Databases, Business Data Analytics, Principles of Finance, Management Communications" },
-    { term: "Certifications", detail: "CAPM (in progress), Google Project Management, Jira Agile, SAP Activate, Financial Modeling Foundation" },
-    { term: "Tools", detail: "Excel with VBA, Power BI, PowerPoint, Python, SQL, Jira, Confluence, AI agent development" },
+  points: [
+    "BBA in Management and IT at the University of Toronto, class of 2028.",
+    "Switched from Computer Science to business in 2024 and kept building.",
+    "Project Delivery Specialist Intern at RBC in fall 2026.",
+  ],
+  skills: [
+    { group: "Business", items: "Project delivery and Agile, financial modeling, stakeholder management" },
+    { group: "Technology", items: "AI agents, Python and SQL, Power BI and Excel VBA" },
   ],
 };
