@@ -1,29 +1,33 @@
-# Donat Ivliev Portfolio
+# Donat Ivliev, personal site
 
-A consulting-style personal portfolio for **Donat Ivliev** — BBA Management & IT student at the University of Toronto Scarborough and Emerging Technology Assistant at The BRIDGE — built to position for Fall 2026 and Winter 2027 internships in product, consulting, business analysis, Agile delivery, emerging technology, and technology strategy.
+The personal site of **Donat Ivliev**, a Management and Information Technology student at the University of Toronto who worked on AI agents and project delivery at RBC in fall 2026.
 
 **Live site:** https://donativliev.github.io
 
-## Tech Stack
+## Design
 
-- React 18 + Vite + TypeScript
-- Tailwind CSS + shadcn/ui
-- Framer Motion (animations)
-- Lucide React (icons)
-- React Router
+A one-page site in a consulting, report-style register: a white page with navy text (black with light text when the device is in dark mode), oversized serif headlines (Source Serif 4) and plain sans text (Archivo).
+
+- The hero carries a career map: three lines of work drawn on 45 and 90 degree angles, meeting at one interchange, Business & Technology.
+  - Navy: RBC. Gold: University of Toronto. Teal: leadership and professional development.
+  - Pointing at a station shows its outcome on the map; selecting it scrolls to the full entry.
+  - The map tilts toward the pointer and tips back as the page scrolls, with the dot grid and the lines' shadow on deeper layers for parallax.
+- Experience sets out each line in full, one station per entry, along a rail in the line's colour that fills as you read.
+- All motion respects `prefers-reduced-motion`.
+
+## Content
+
+Everything on the page comes from `src/data/site.ts`. Edit the text there.
+
+The public page lists LinkedIn as the only contact. Keep email addresses and phone numbers out of the site and out of `public/resume.pdf`.
+
+## Tech stack
+
+- React 18, Vite and TypeScript
+- Tailwind CSS
+- Framer Motion
+- React Router (old addresses such as `/work` and `/contact` redirect to the matching section)
 - Deployed on GitHub Pages
-
-## Features
-
-- Responsive, accessible design with semantic HTML
-- Animated section reveals (respects `prefers-reduced-motion`)
-- Five pages: Home, Experience, Portfolio, Studying, Contact
-- Filtered project case studies
-- Proof-driven metric strips and capability cards
-- Operating System timeline
-- SPA routing on GitHub Pages (via `404.html` redirect)
-- SEO metadata + JSON-LD Person schema
-- SVG monogram favicon
 
 ## Development
 
@@ -31,20 +35,24 @@ A consulting-style personal portfolio for **Donat Ivliev** — BBA Management & 
 npm install --legacy-peer-deps
 npm run dev      # local dev server
 npm run build    # production build
-npm run preview  # preview production build
+npm run preview  # preview the production build
 ```
 
 ## Deployment
 
-Pushes to `main` trigger the workflow in `.github/workflows/deploy.yml` which publishes the `dist/` output to GitHub Pages.
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes `dist/` to GitHub Pages.
 
 ## Structure
 
 ```
 src/
-  components/    Reusable UI (Hero, Navbar, Footer, sections…)
-  pages/         Route pages (Index, Experience, Portfolio, Studying, Contact)
-  data/site.ts   Single source of truth for content (metrics, projects, experiences, skills, leadership)
-  hooks/         useScrollAnimation
-  index.css      Design tokens (HSL palette, gradients, shadows)
+  components/site/   Nav, Hero, NetworkMap (the career map), ExperienceSection,
+                     AboutSection, ContactSection
+  data/site.ts       All content: lines, stations, map positions, about
+  pages/             Index (the one page) and NotFound
+  index.css          Palette, type and shared styles
+public/
+  resume.pdf         Public resume (no email or phone)
+  og-image.jpg       Link preview image
+  404.html           Redirect that makes client-side routes work on GitHub Pages
 ```

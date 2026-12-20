@@ -14,6 +14,16 @@ export default {
   	},
   	extend: {
   		colors: {
+  			bg: 'rgb(var(--bg-rgb) / <alpha-value>)',
+  			'bg-2': 'rgb(var(--bg-2-rgb) / <alpha-value>)',
+  			board: 'rgb(var(--board-rgb) / <alpha-value>)',
+  			fg: 'rgb(var(--fg-rgb) / <alpha-value>)',
+  			'fg-2': 'rgb(var(--fg-2-rgb) / <alpha-value>)',
+  			rule: 'rgb(var(--rule-rgb) / <alpha-value>)',
+  			gold: 'rgb(var(--accent-rgb) / <alpha-value>)',
+  			rbc: 'rgb(var(--rbc-rgb) / <alpha-value>)',
+  			uni: 'rgb(var(--uni-rgb) / <alpha-value>)',
+  			lead: 'rgb(var(--lead-rgb) / <alpha-value>)',
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',
@@ -36,7 +46,7 @@ export default {
   				foreground: 'hsl(var(--muted-foreground))'
   			},
   			accent: {
-  				DEFAULT: 'hsl(var(--accent))',
+  				DEFAULT: 'hsl(var(--accent-hsl))',
   				foreground: 'hsl(var(--accent-foreground))'
   			},
   			popover: {
@@ -86,10 +96,12 @@ export default {
   			'accordion-up': 'accordion-up 0.2s ease-out'
   		},
   		fontFamily: {
-  			sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+  			sans: ['"Archivo Variable"', 'Archivo', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+  			serif: ['"Source Serif 4 Variable"', '"Source Serif 4"', 'Georgia', 'serif'],
   		},
   		maxWidth: {
-  			'screen-content': '1200px'
+  			'screen-content': '1240px',
+  			measure: '62ch'
   		},
   		boxShadow: {
   			'2xs': 'var(--shadow-2xs)',
