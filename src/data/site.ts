@@ -8,7 +8,7 @@ export const site = {
   name: "Donat Ivliev",
   url: "https://donativliev.github.io",
   linkedin: "https://www.linkedin.com/in/donat-ivliev",
-  resume: "/resume.pdf",
+  resume: "/Donat-Ivliev-Resume.pdf",
   role: "Management and Information Technology, University of Toronto",
   statement: "I make AI stick.",
   intro:
